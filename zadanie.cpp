@@ -238,7 +238,7 @@ int createSEM(int order){
         FatalError();
     }
     dprintf(zadanieOutFD,"Vytvorenie semaforu %d sa podarilo.\n",order);
-    struct sembuf s;
+    /*struct sembuf s;
     s.sem_num = 0;
     s.sem_op = 1;
     s.sem_flg = 0;
@@ -254,7 +254,7 @@ int createSEM(int order){
         dprintf(zadanieErrFD, "Nastavenie semafora S[1] zlyhalo.\n");
         FatalError();
     }
-    dprintf(zadanieOutFD, "Semafor S[1] je nastaveny na cervenu.\n");
+    dprintf(zadanieOutFD, "Semafor S[1] je nastaveny na cervenu.\n");*/
     return semd;
 }
 
@@ -319,14 +319,14 @@ void procT(char pipeR2Read[], char SM1[], char S1[]){
     dprintf(zadanieOutFD, "Pustenie procesu t sa podarilo.\n");
 }
 
-void procS(char shmSM1[], char S1[], char SM2[], char S2[]){
+void procS(char SM1[], char S1[], char SM2[], char S2[]){
     dprintf(zadanieOutFD, "Vytvaram proces s.\n");
     if((sPID=fork())<0){
         dprintf(zadanieErrFD,"Chyba: Vytvorenie procesu s sa nepodarilo.\n");
         FatalError();
     }else if(sPID == 0){
         dprintf(zadanieOutFD, "Vytvaranie procesu s sa podarilo.\n");
-        if(execl("./proc_s", "./proc_s", shmSM1, S1, SM2, S2, (char *)NULL)<0){
+        if(execl("./proc_s", "./proc_s", SM1, S1, SM2, S2, (char *)NULL)<0){
             dprintf(zadanieErrFD,"Chyba: Spustenie procesu s sa nepodarilo.\n");
             FatalError();
         }
