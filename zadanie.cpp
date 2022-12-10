@@ -93,13 +93,13 @@ int main(int argc, char *argv[]){
     sleep(PAUSE);
 
     //fork proc_p1
-    procP1(pipeR1Read);
+    procP1(pipeR1Write);
     char p1[LENGHT];
     sprintf(p1,"%d",p1PID);
     sleep(PAUSE);
 
     //fork proc_p2
-    procP2(pipeR1Read);
+    procP2(pipeR1Write);
     char p2[LENGHT];
     sprintf(p2,"%d",p2PID);
     sleep(PAUSE);
