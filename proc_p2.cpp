@@ -16,7 +16,7 @@ void sigHandler(int sig);
 int main(int argc, char *argv[]){
     
     //open error file
-    procP2ErrFD = open("proc_p.err", O_CREAT | O_RDWR | O_TRUNC, 0777);
+    procP2ErrFD = open("proc_p2.err", O_CREAT | O_RDWR | O_TRUNC, 0777);
     //open out file
     procP2OutFD = open("proc_p2.out", O_CREAT | O_RDWR | O_TRUNC, 0777);
     fileFD = open ("p2.txt", O_RDONLY);
@@ -65,10 +65,12 @@ while((byteRead = read(fileFD, &c, 1)) > 0 && c != '\n') {
 }
 word[pos] = '\0';
 dprintf(procP2OutFD, "Precitane slovo zo suboru: %s\n", word);
-if (write(pipeWR, word, pos) <= 0) {
+word[pos] = '\n';
+if (write(pipeWR, word, pos+1) < 0) {
     dprintf(procP2ErrFD, "Chyba: Nepodarilo sa zapisat slovo do rury!\n");
     FatalError();
 }
+word[pos] = '\0';
 dprintf(procP2OutFD, "Zapisal som slovo %s do rury.\n", word);
 
 }

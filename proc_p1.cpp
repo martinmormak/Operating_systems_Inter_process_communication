@@ -65,10 +65,12 @@ while((byteRead = read(fileFD, &c, 1)) > 0 && c != '\n') {
 }
 word[pos] = '\0';
 dprintf(procP1OutFD, "Precitane slovo zo suboru: %s\n", word);
-if (write(pipeWR, word, pos) <= 0) {
+word[pos] = '\n';
+if (write(pipeWR, word, pos+1) < 0) {
     dprintf(procP1ErrFD, "Chyba: Nepodarilo sa zapisat slovo do rury!\n");
     FatalError();
 }
+word[pos] = '\0';
 dprintf(procP1OutFD, "Zapisal som slovo %s do rury.\n", word);
 
 }
