@@ -73,9 +73,11 @@ if (shm_ptr == (void *)-1){
 dprintf(procDOutFD, "Pripojenie na zdielanu pamat bolo uspesne.\n");
 
 
+char word[300];
 
 do {
-char word[300];
+bzero(word, sizeof(word));
+
 dprintf(procDOutFD, "Citanie zo zdielanej pamate...\n");
 if (sprintf(word, "%s", shm_ptr) < 0) {
     dprintf(procDErrFD, "Chyba: Zlyhalo citanie zo zdielanej pamate.\n");
