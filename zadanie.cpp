@@ -41,7 +41,8 @@ int main(int argc, char *argv[]){
     zadanieOutFD = open("zadanie.out", O_CREAT | O_RDWR | O_TRUNC, 0777);
 
     if(argc!=3){
-        dprintf(zadanieErrFD,"Chyba: Nespravny pocet argumetov ocakavam 3 dostal som %d\n",argc-1);
+        dprintf(zadanieErrFD,"Chyba: Nespravny pocet argumetov ocakavam 2 dostal som %d\n",argc-1);
+        errno = EINVAL;
         FatalError();
     }
 
@@ -182,7 +183,7 @@ void FatalError()
 }
 
 void handleSignal(int signum){
-    dprintf(zadanieOutFD, "Prijal som signal SIGUSR1\n");
+    dprintf(zadanieOutFD, "Prijal som signal SIGUSR1.\n");
     waiter=0;
 }
 
@@ -196,7 +197,7 @@ int wordCounter(){
         else if (i == 1)
             txtFD = open("p2.txt", O_RDONLY);
         if(txtFD < 0){
-            dprintf(zadanieErrFD, "Chyba: Subor neexistuje!\n");
+            dprintf(zadanieErrFD, "Chyba: Subor neexistuje.\n");
             FatalError();
         }
         while (read(txtFD, &c, 1)!= 0)
