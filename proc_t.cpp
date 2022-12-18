@@ -70,21 +70,21 @@ int main(int argc, char *argv[]){
         s.sem_flg = 0;
         
         if (semop(sem, &s, 1) < 0) {
-            dprintf(procTErrFD, "Chyba: Nastavenie semafora S2[0] zlyhalo.\n");
+            dprintf(procTErrFD, "Chyba: Nastavenie semafora S1[0] zlyhalo.\n");
             FatalError();
         }
-        dprintf(procTOutFD, "Semafor S2[0] je nastaveny na zelenu.\n");
+        dprintf(procTOutFD, "Semafor S1[0] je nastaveny na zelenu.\n");
         
         //sem[0]
-        dprintf(procTOutFD, "Nastavenie cervenej na semafore S2[1]...\n");
+        dprintf(procTOutFD, "Nastavenie cervenej na semafore S1[1]...\n");
         s.sem_num = 0;
         s.sem_op = -1;
         s.sem_flg = 0;
         if (semop(sem, &s, 1) < 0) {
-            dprintf(procTErrFD, "Chyba: Nastavenie semafora S2[1] zlyhalo.\n");
+            dprintf(procTErrFD, "Chyba: Nastavenie semafora S1[1] zlyhalo.\n");
             FatalError();
         }
-        dprintf(procTOutFD, "Semafor S2[1] je nastaveny na cervenu.\n");
+        dprintf(procTOutFD, "Semafor S1[1] je nastaveny na cervenu.\n");
     }while(true);
 
     dprintf(procTOutFD,"proc_t.cpp\n");
